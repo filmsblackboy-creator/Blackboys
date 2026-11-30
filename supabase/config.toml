@@ -23,4 +23,6 @@ smtp_port = 54335
 pop3_port = 54336
 
 [functions.webhook-proxy]
-verify_jwt = false
+# Exige um JWT válido (a chave anon do site já é um JWT).
+# Bloqueia chamadas "cruas" sem cabeçalho Authorization.
+verify_jwt = true

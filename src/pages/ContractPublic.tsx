@@ -61,6 +61,15 @@ export default function ContractPublic() {
     };
   }, [token]);
 
+  // Contrato é privado (contém CPF/CNPJ e valores): nunca indexar
+  useEffect(() => {
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, nofollow, noarchive";
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, []);
+
   useEffect(() => {
     if (!payload) return;
     const previous = document.title;

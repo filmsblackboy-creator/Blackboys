@@ -1,14 +1,24 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /orcamento/
+Disallow: /contrato/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /orcamento/
+Disallow: /contrato/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /orcamento/
+Disallow: /contrato/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /orcamento/
+Disallow: /contrato/
 
 User-agent: *
 Allow: /
+Disallow: /orcamento/
+Disallow: /contrato/

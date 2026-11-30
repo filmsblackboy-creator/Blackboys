@@ -159,6 +159,15 @@ export default function BudgetPublic() {
     };
   }, [token]);
 
+  // Proposta é privada (contém preço e dados do cliente): nunca indexar
+  useEffect(() => {
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, nofollow, noarchive";
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, []);
+
   // Nome do arquivo ao salvar em PDF
   useEffect(() => {
     if (!payload) return;

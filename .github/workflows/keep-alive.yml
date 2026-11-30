@@ -19,10 +19,10 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install Supabase Client
-        run: npm install @supabase/supabase-js
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
 
-      - name: Ejecutar Ping
+      - name: Executar ping
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

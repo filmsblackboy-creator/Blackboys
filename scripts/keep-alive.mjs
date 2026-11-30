@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 
 const supabaseUrl = process.env.SUPABASE_URL
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_KEY
+const KEEP_ALIVE_ID = '00000000-0000-0000-0000-000000000000'
 
 if (!supabaseUrl || !supabaseServiceKey) {
   console.error('ERRO: SUPABASE_URL e SUPABASE_SERVICE_KEY são obrigatórios nas variáveis de ambiente.')
@@ -12,34 +13,30 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
 async function keepAlive() {
   console.log('Iniciando script de Keep-Alive para Supabase...')
-  
+
   try {
-    // 1. Inserir um novo registro de ping
-    const { data, error: insertError } = await supabase
+    // A tabela keep_alive tem exatamente uma linha fixa; basta atualizar o last_ping.
+    // (O INSERT anterior falhava: a tabela não tem coluna ping_status e o id default
+    //  conflitava com a chave primária.)
+    const { data, error } = await supabase
       .from('keep_alive')
-      .insert([{ ping_status: 'ok' }])
+      .update({ last_ping: new Date().toISOString() })
+      .eq('id', KEEP_ALIVE_ID)
       .select()
 
-    if (insertError) throw insertError
-    
-    console.log('✅ Novo ping inserido com sucesso:', data[0].id)
+    if (error) throw error
 
-    // 2. Deletar pings antigos (manter apenas o último inserido)
-    // Isso evita acúmulo de dados desnecessários
-    const { error: deleteError } = await supabase
-      .from('keep_alive')
-      .delete()
-      .not('id', 'eq', data[0].id)
-
-    if (deleteError) {
-      console.warn('⚠️ Aviso: Não foi possível limpar pings antigos, mas o novo foi inserido.', deleteError)
-    } else {
-      console.log('✅ Registros antigos limpos.')
+    if (!data || data.length === 0) {
+      // Linha ainda não existe (banco novo) — cria uma vez
+      const { error: insertError } = await supabase
+        .from('keep_alive')
+        .insert([{ id: KEEP_ALIVE_ID, last_ping: new Date().toISOString() }])
+      if (insertError) throw insertError
     }
-    
-    console.log('🚀 Operação de Keep-Alive concluída com sucesso.')
+
+    console.log('Ping registrado com sucesso.')
   } catch (error) {
-    console.error('❌ Erro crítico no script de Keep-Alive:', error.message)
+    console.error('Erro crítico no script de Keep-Alive:', error.message)
     process.exit(1)
   }
 }

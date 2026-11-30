@@ -29,6 +29,12 @@ function validatePixelId(id: string, type: 'ga4' | 'meta' | 'tiktok' | 'gtm'): s
   return null;
 }
 
+// Nunca enviar tokens de proposta/convite para ferramentas de análise:
+// o token é a credencial de acesso aos dados do cliente.
+function sanitizePath(pathname: string): string {
+  return pathname.replace(/^\/(orcamento|contrato)\/[^/]+/, "/$1/[token]");
+}
+
 export function TrackingScripts() {
   const { data: config, isLoading } = useTrackingConfig();
   const location = useLocation();
@@ -205,7 +211,7 @@ export function TrackingScripts() {
       const validId = validatePixelId(config.ga4.measurement_id, 'ga4');
       if (validId) {
         window.gtag("event", "page_view", {
-          page_path: location.pathname,
+          page_path: sanitizePath(location.pathname),
           page_title: document.title,
           send_to: validId,
         });
