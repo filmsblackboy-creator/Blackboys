@@ -11,13 +11,20 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Link2, Copy, Send, ExternalLink, FileText } from "lucide-react";
+import type { Database } from "@/integrations/supabase/types";
 
-export function BudgetLeadActions({ lead, onStatusUpdate }: { lead: any; onStatusUpdate: (status: string) => void }) {
-  const [templates, setTemplates] = useState<any[]>([]);
+type Lead = Database["public"]["Tables"]["leads"]["Row"];
+type BudgetTemplate = Database["public"]["Tables"]["budget_templates"]["Row"];
+type BudgetLink = Database["public"]["Tables"]["budget_links"]["Row"] & {
+  template: BudgetTemplate;
+};
+
+export function BudgetLeadActions({ lead, onStatusUpdate }: { lead: Lead; onStatusUpdate: (status: string) => void }) {
+  const [templates, setTemplates] = useState<BudgetTemplate[]>([]);
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
-  const [existingLink, setExistingLink] = useState<any>(null);
+  const [existingLink, setExistingLink] = useState<BudgetLink | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {

@@ -24,6 +24,9 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Search, Pencil, Eye, EyeOff, Copy, Link as LinkIcon, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { Database } from "@/integrations/supabase/types";
+
+type BudgetTemplate = Database["public"]["Tables"]["budget_templates"]["Row"];
 
 const filterOptions = [
   { value: "all", label: "Todos" },
@@ -76,7 +79,7 @@ export default function BudgetTemplatesList() {
   });
 
   const duplicateTemplate = useMutation({
-    mutationFn: async (template: any) => {
+    mutationFn: async (template: BudgetTemplate) => {
       const newTemplate = {
         name: `Cópia de ${template.name}`,
         slug: `${template.slug}-copia-${Date.now()}`,
@@ -206,7 +209,7 @@ export default function BudgetTemplatesList() {
               ) : (
                 filteredTemplates?.map((tpl) => {
                   // Extract package count from content JSONB safely
-                  const content = tpl.content as any;
+                  const content = tpl.content as { packages?: unknown[] };
                   const packagesCount = Array.isArray(content?.packages) ? content.packages.length : 0;
                   
                   return (

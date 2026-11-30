@@ -23,6 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.env*
+!.env.example
+.vercel
+coverage
+*.tsbuildinfo
+.lovable
 
 # Supabase CLI local state
 supabase/.branches

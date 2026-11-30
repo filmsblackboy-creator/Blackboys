@@ -11,7 +11,7 @@ const PIXEL_ID_PATTERNS = {
 };
 
 // Validates and sanitizes pixel IDs to prevent XSS
-function validatePixelId(id: string, type: 'ga4' | 'meta' | 'tiktok'): string | null {
+function validatePixelId(id: string, type: 'ga4' | 'meta' | 'tiktok' | 'gtm'): string | null {
   if (!id || typeof id !== 'string') return null;
   const trimmed = id.trim().toUpperCase();
   if (type === 'ga4') {
@@ -23,7 +23,7 @@ function validatePixelId(id: string, type: 'ga4' | 'meta' | 'tiktok'): string | 
   if (type === 'tiktok') {
     return PIXEL_ID_PATTERNS.tiktok.test(id.trim()) ? id.trim() : null;
   }
-  if (type === 'gtm' as any) {
+  if (type === 'gtm') {
     return PIXEL_ID_PATTERNS.gtm.test(id.trim()) ? id.trim().toUpperCase() : null;
   }
   return null;
@@ -159,7 +159,7 @@ export function TrackingScripts() {
   useEffect(() => {
     if (isLoading || !config?.gtm?.enabled || !config.gtm.container_id) return;
 
-    const containerId = validatePixelId(config.gtm.container_id, 'gtm' as any);
+    const containerId = validatePixelId(config.gtm.container_id, 'gtm');
     if (!containerId) {
       console.warn('[TrackingScripts] Invalid GTM Container ID format, skipping injection');
       return;

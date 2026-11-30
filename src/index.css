@@ -4,8 +4,6 @@
 
 /* Blackboy Films - Cinematic Premium Design System */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @layer base {
   :root {
     /* Dark cinematic palette */
@@ -299,4 +297,18 @@
     justify-content: center;
     gap: 2rem;
   }
+}
+
+/* Variant "gold" usada em Termos/Privacidade (prose prose-invert prose-gold).
+   Declarado fora de @layer para sobrepor as variáveis do prose-invert. */
+.prose-gold {
+  --tw-prose-headings: hsl(var(--gold));
+  --tw-prose-links: hsl(var(--gold));
+  --tw-prose-bold: hsl(0 0% 98%);
+  --tw-prose-counters: hsl(var(--gold));
+  --tw-prose-bullets: hsl(var(--gold));
+  --tw-prose-hr: hsl(0 0% 22%);
+  --tw-prose-quotes: hsl(0 0% 92%);
+  --tw-prose-quote-borders: hsl(var(--gold));
+  --tw-prose-code: hsl(var(--gold));
 }

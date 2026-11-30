@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -80,6 +80,17 @@ const formSchema = z.object({
 });
 
 type FormValues = z.infer<typeof formSchema>;
+
+// Conteúdo JSONB salvo no banco: itens de pacote são string[], no formulário são { value }
+type TemplatePackage = Omit<FormValues["packages"][number], "items"> & { items?: string[] };
+
+type TemplateContent = {
+  cover_image?: string;
+  packages?: TemplatePackage[];
+  formats?: FormValues["formats"];
+  addons?: FormValues["addons"];
+  sections?: FormValues["sections"];
+};
 
 function generateSlug(text: string): string {
   return text
@@ -166,7 +177,7 @@ export default function BudgetTemplateForm() {
 
   useEffect(() => {
     if (template) {
-      const content = template.content as any;
+      const content = template.content as TemplateContent;
       
       form.reset({
         name: template.name,
@@ -180,7 +191,7 @@ export default function BudgetTemplateForm() {
         whatsapp_message: template.whatsapp_message || "",
         is_active: template.is_active,
         cover_image: content?.cover_image || "",
-        packages: content?.packages?.map((p: any) => ({
+        packages: content?.packages?.map((p) => ({
           ...p,
           items: p.items?.map((item: string) => ({ value: item })) || []
         })) || [],
@@ -767,7 +778,7 @@ export default function BudgetTemplateForm() {
 }
 
 // Componente helper para array aninhado (itens do pacote)
-function PackageItems({ form, packageIndex }: { form: any; packageIndex: number }) {
+function PackageItems({ form, packageIndex }: { form: UseFormReturn<FormValues>; packageIndex: number }) {
   const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: `packages.${packageIndex}.items`,
