@@ -22,3 +22,5 @@ User-agent: *
 Allow: /
 Disallow: /orcamento/
 Disallow: /contrato/
+
+Sitemap: https://blackboyfilms.com/sitemap.xml

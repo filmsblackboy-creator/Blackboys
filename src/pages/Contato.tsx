@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -42,6 +43,13 @@ const comoConheceu = [
 ];
 
 export default function Contato() {
+  usePageMeta({
+    title: "Contato e Orçamento | Blackboy Films",
+    description:
+      "Solicite um orçamento com a Blackboy Films para casamentos, eventos, vídeos institucionais e campanhas. Resposta em até 24 horas.",
+    path: "/contato",
+  });
+
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
   const { toast } = useToast();
   const utmParams = useUTMParams();
@@ -255,6 +263,7 @@ export default function Contato() {
       <section className="pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="container mx-auto px-4 lg:px-8">
           <SectionTitle
+            as="h1"
             subtitle="Contato"
             title="VAMOS CONVERSAR"
           />

@@ -6,10 +6,13 @@ interface SectionTitleProps {
   subtitle?: string;
   align?: "left" | "center" | "right";
   className?: string;
+  /** Use "h1" no título principal de cada página (hierarquia de headings/SEO) */
+  as?: "h1" | "h2";
 }
 
-export function SectionTitle({ title, subtitle, align = "center", className }: SectionTitleProps) {
+export function SectionTitle({ title, subtitle, align = "center", className, as = "h2" }: SectionTitleProps) {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
+  const Heading = as;
 
   return (
     <div
@@ -27,9 +30,9 @@ export function SectionTitle({ title, subtitle, align = "center", className }: S
           {subtitle}
         </span>
       )}
-      <h2 className="font-display text-4xl md:text-5xl lg:text-6xl tracking-wide">
+      <Heading className="font-display text-4xl md:text-5xl lg:text-6xl tracking-wide">
         {title}
-      </h2>
+      </Heading>
       <div className={cn(
         "section-divider mt-6",
         align === "left" && "mx-0",

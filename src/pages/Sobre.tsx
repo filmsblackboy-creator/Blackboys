@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { cn } from "@/lib/utils";
 import { Award, Users, Film, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,13 @@ const values = [
 ];
 
 export default function Sobre() {
+  usePageMeta({
+    title: "Sobre a Blackboy Films | Produtora Audiovisual",
+    description:
+      "Conheça a Blackboy Films: equipe de produção audiovisual com narrativa, captação cinematográfica e entrega ágil para marcas, clínicas e eventos.",
+    path: "/sobre",
+  });
+
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
   const { ref: valuesRef, isVisible: valuesVisible } = useScrollReveal<HTMLDivElement>();
 
@@ -46,6 +54,7 @@ export default function Sobre() {
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 relative overflow-hidden">
         <div className="container mx-auto px-4 lg:px-8">
           <SectionTitle
+            as="h1"
             subtitle="Quem Somos"
             title="BLACKBOY FILMS"
           />
@@ -65,6 +74,8 @@ export default function Sobre() {
                 <img
                   src={equipeImage}
                   alt="Equipe Blackboy Films"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

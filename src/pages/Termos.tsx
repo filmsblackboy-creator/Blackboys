@@ -1,12 +1,21 @@
 import { Layout } from "@/components/layout/Layout";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 export default function Termos() {
+  usePageMeta({
+    title: "Termos de Uso | Blackboy Films",
+    description:
+      "Termos de uso e condições gerais de contratação dos serviços da Blackboy Films.",
+    path: "/termos",
+  });
+
   return (
     <Layout>
       <section className="pt-32 pb-24 md:pt-40 md:pb-32">
         <div className="container mx-auto px-4 lg:px-8">
           <SectionTitle
+            as="h1"
             subtitle="Legal"
             title="TERMOS DE USO"
           />

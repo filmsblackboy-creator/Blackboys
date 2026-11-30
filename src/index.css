@@ -312,3 +312,10 @@
   --tw-prose-quote-borders: hsl(var(--gold));
   --tw-prose-code: hsl(var(--gold));
 }
+
+/* Foco visível (acessibilidade): links e botões sem estilo próprio
+   ficavam com o outline padrão do navegador, quase invisível no fundo escuro */
+:focus-visible {
+  outline: 2px solid hsl(var(--gold));
+  outline-offset: 2px;
+}

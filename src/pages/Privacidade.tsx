@@ -1,12 +1,21 @@
 import { Layout } from "@/components/layout/Layout";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 export default function Privacidade() {
+  usePageMeta({
+    title: "Política de Privacidade | Blackboy Films",
+    description:
+      "Como a Blackboy Films coleta, usa e protege seus dados pessoais, em conformidade com a LGPD.",
+    path: "/privacidade",
+  });
+
   return (
     <Layout>
       <section className="pt-32 pb-24 md:pt-40 md:pb-32">
         <div className="container mx-auto px-4 lg:px-8">
           <SectionTitle
+            as="h1"
             subtitle="Legal"
             title="POLÍTICA DE PRIVACIDADE"
           />

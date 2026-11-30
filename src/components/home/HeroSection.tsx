@@ -2,7 +2,6 @@ import { ArrowDown, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
-import heroBackground from "@/assets/hero-background.png";
 import logoBlackboy from "@/assets/logo-blackboy-films.svg";
 
 export function HeroSection() {
@@ -19,20 +18,26 @@ export function HeroSection() {
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/50 to-background z-10" />
         <img
-          src={heroBackground}
+          src="/hero-background.webp"
           alt=""
+          width={1366}
+          height={759}
           className="w-full h-full object-cover"
           loading="eager"
+          decoding="async"
         />
       </div>
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center">
         <div className={cn("reveal", isVisible && "visible")}>
+          <h1 className="sr-only">Blackboy Films — Produção Audiovisual Premium</h1>
           {/* Logo Grande Centralizada */}
           <img
             src={logoBlackboy}
             alt="Blackboy Films"
+            width={384}
+            height={96}
             className="mx-auto mb-8 w-64 md:w-80 lg:w-96 h-auto"
           />
           

@@ -1,9 +1,10 @@
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation, Outlet } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Loader2 } from "lucide-react";
 
 interface ProtectedRouteProps {
-  children: React.ReactNode;
+  /** Opcional: sem children, a rota vira layout e renderiza o <Outlet /> */
+  children?: React.ReactNode;
   requiredRole?: "admin" | "editor";
 }
 
@@ -52,5 +53,5 @@ export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) 
     );
   }
 
-  return <>{children}</>;
+  return children ? <>{children}</> : <Outlet />;
 }

@@ -1,43 +1,67 @@
+import { lazy, Suspense, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { TrackingScripts } from "@/components/tracking/TrackingScripts";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
+import { Loader2 } from "lucide-react";
 import Index from "./pages/Index";
-import Works from "./pages/Works";
-import Processo from "./pages/Processo";
-import Sobre from "./pages/Sobre";
-import Contato from "./pages/Contato";
-import NichoPage from "./pages/NichoPage";
-import Termos from "./pages/Termos";
-import Privacidade from "./pages/Privacidade";
-import NotFound from "./pages/NotFound";
-import AdminLogin from "./pages/admin/Login";
-import AdminDashboard from "./pages/admin/Dashboard";
-import LeadsList from "./pages/admin/LeadsList";
-import LeadDetail from "./pages/admin/LeadDetail";
-import Portfolio from "./pages/admin/Portfolio";
-import PortfolioForm from "./pages/admin/PortfolioForm";
-import NichesList from "./pages/admin/NichesList";
-import NichesForm from "./pages/admin/NichesForm";
-import ClientsList from "./pages/admin/ClientsList";
-import ClientDetail from "./pages/admin/ClientDetail";
-import ClientsForm from "./pages/admin/ClientsForm";
-import PartnersList from "./pages/admin/PartnersList";
-import PartnersForm from "./pages/admin/PartnersForm";
-import Analytics from "./pages/admin/Analytics";
-import Tracking from "./pages/admin/Tracking";
-import Config from "./pages/admin/Config";
-import BudgetTemplatesList from "./pages/admin/BudgetTemplatesList";
-import BudgetTemplateForm from "./pages/admin/BudgetTemplateForm";
-import ContractsList from "./pages/admin/ContractsList";
-import BudgetPublic from "./pages/BudgetPublic";
-import ContractPublic from "./pages/ContractPublic";
+
+// Rotas fora da home são carregadas sob demanda: o painel (e o recharts)
+// não precisam baixar junto com a página inicial.
+const Works = lazy(() => import("./pages/Works"));
+const Processo = lazy(() => import("./pages/Processo"));
+const Sobre = lazy(() => import("./pages/Sobre"));
+const Contato = lazy(() => import("./pages/Contato"));
+const NichoPage = lazy(() => import("./pages/NichoPage"));
+const Termos = lazy(() => import("./pages/Termos"));
+const Privacidade = lazy(() => import("./pages/Privacidade"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const BudgetPublic = lazy(() => import("./pages/BudgetPublic"));
+const ContractPublic = lazy(() => import("./pages/ContractPublic"));
+
+const AdminLogin = lazy(() => import("./pages/admin/Login"));
+const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
+const LeadsList = lazy(() => import("./pages/admin/LeadsList"));
+const LeadDetail = lazy(() => import("./pages/admin/LeadDetail"));
+const Portfolio = lazy(() => import("./pages/admin/Portfolio"));
+const PortfolioForm = lazy(() => import("./pages/admin/PortfolioForm"));
+const NichesList = lazy(() => import("./pages/admin/NichesList"));
+const NichesForm = lazy(() => import("./pages/admin/NichesForm"));
+const ClientsList = lazy(() => import("./pages/admin/ClientsList"));
+const ClientDetail = lazy(() => import("./pages/admin/ClientDetail"));
+const ClientsForm = lazy(() => import("./pages/admin/ClientsForm"));
+const PartnersList = lazy(() => import("./pages/admin/PartnersList"));
+const PartnersForm = lazy(() => import("./pages/admin/PartnersForm"));
+const Analytics = lazy(() => import("./pages/admin/Analytics"));
+const Tracking = lazy(() => import("./pages/admin/Tracking"));
+const Config = lazy(() => import("./pages/admin/Config"));
+const BudgetTemplatesList = lazy(() => import("./pages/admin/BudgetTemplatesList"));
+const BudgetTemplateForm = lazy(() => import("./pages/admin/BudgetTemplateForm"));
+const ContractsList = lazy(() => import("./pages/admin/ContractsList"));
+
 const queryClient = new QueryClient();
+
+function RouteFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background">
+      <Loader2 className="w-8 h-8 animate-spin text-gold" aria-label="Carregando" />
+    </div>
+  );
+}
+
+/** Agrupa rotas protegidas sem repetir <ProtectedRoute> em cada uma. */
+function ProtectedGroup({ requiredRole }: { requiredRole?: "admin" | "editor" }) {
+  return (
+    <ProtectedRoute requiredRole={requiredRole}>
+      <Outlet />
+    </ProtectedRoute>
+  );
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -48,210 +72,56 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <TrackingScripts />
-          <Routes>
-            {/* Public Routes */}
-            <Route path="/" element={<Index />} />
-            <Route path="/works" element={<Works />} />
-            <Route path="/processo" element={<Processo />} />
-            <Route path="/sobre" element={<Sobre />} />
-            <Route path="/contato" element={<Contato />} />
-            <Route path="/nicho/:nicho" element={<NichoPage />} />
-            <Route path="/termos" element={<Termos />} />
-            <Route path="/privacidade" element={<Privacidade />} />
-            
-            {/* Admin Routes */}
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route
-              path="/admin"
-              element={
-                <ProtectedRoute>
-                  <AdminDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/leads"
-              element={
-                <ProtectedRoute>
-                  <LeadsList />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/leads/:id"
-              element={
-                <ProtectedRoute>
-                  <LeadDetail />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/portfolio"
-              element={
-                <ProtectedRoute>
-                  <Portfolio />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/portfolio/new"
-              element={
-                <ProtectedRoute>
-                  <PortfolioForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/portfolio/:id/edit"
-              element={
-                <ProtectedRoute>
-                  <PortfolioForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/nichos"
-              element={
-                <ProtectedRoute>
-                  <NichesList />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/nichos/new"
-              element={
-                <ProtectedRoute>
-                  <NichesForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/nichos/:id/edit"
-              element={
-                <ProtectedRoute>
-                  <NichesForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/clients"
-              element={
-                <ProtectedRoute>
-                  <ClientsList />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/clients/new"
-              element={
-                <ProtectedRoute>
-                  <ClientsForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/clients/:id"
-              element={
-                <ProtectedRoute>
-                  <ClientDetail />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/clients/:id/edit"
-              element={
-                <ProtectedRoute>
-                  <ClientsForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/partners"
-              element={
-                <ProtectedRoute>
-                  <PartnersList />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/partners/new"
-              element={
-                <ProtectedRoute>
-                  <PartnersForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/partners/:id/edit"
-              element={
-                <ProtectedRoute>
-                  <PartnersForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/analytics"
-              element={
-                <ProtectedRoute>
-                  <Analytics />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/tracking"
-              element={
-                <ProtectedRoute requiredRole="admin">
-                  <Tracking />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/config"
-              element={
-                <ProtectedRoute requiredRole="admin">
-                  <Config />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/orcamentos"
-              element={
-                <ProtectedRoute>
-                  <BudgetTemplatesList />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/orcamentos/new"
-              element={
-                <ProtectedRoute>
-                  <BudgetTemplateForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/orcamentos/:id/edit"
-              element={
-                <ProtectedRoute>
-                  <BudgetTemplateForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/contratos"
-              element={
-                <ProtectedRoute>
-                  <ContractsList />
-                </ProtectedRoute>
-              }
-            />
-            
-            <Route path="/orcamento/:token" element={<BudgetPublic />} />
-            <Route path="/contrato/:token" element={<ContractPublic />} />
-            
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              {/* Public Routes */}
+              <Route path="/" element={<Index />} />
+              <Route path="/works" element={<Works />} />
+              <Route path="/processo" element={<Processo />} />
+              <Route path="/sobre" element={<Sobre />} />
+              <Route path="/contato" element={<Contato />} />
+              <Route path="/nicho/:nicho" element={<NichoPage />} />
+              <Route path="/termos" element={<Termos />} />
+              <Route path="/privacidade" element={<Privacidade />} />
+
+              {/* Public token routes */}
+              <Route path="/orcamento/:token" element={<BudgetPublic />} />
+              <Route path="/contrato/:token" element={<ContractPublic />} />
+
+              {/* Admin Routes */}
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route element={<ProtectedGroup />}>
+                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin/leads" element={<LeadsList />} />
+                <Route path="/admin/leads/:id" element={<LeadDetail />} />
+                <Route path="/admin/portfolio" element={<Portfolio />} />
+                <Route path="/admin/portfolio/new" element={<PortfolioForm />} />
+                <Route path="/admin/portfolio/:id/edit" element={<PortfolioForm />} />
+                <Route path="/admin/nichos" element={<NichesList />} />
+                <Route path="/admin/nichos/new" element={<NichesForm />} />
+                <Route path="/admin/nichos/:id/edit" element={<NichesForm />} />
+                <Route path="/admin/clients" element={<ClientsList />} />
+                <Route path="/admin/clients/new" element={<ClientsForm />} />
+                <Route path="/admin/clients/:id" element={<ClientDetail />} />
+                <Route path="/admin/clients/:id/edit" element={<ClientsForm />} />
+                <Route path="/admin/partners" element={<PartnersList />} />
+                <Route path="/admin/partners/new" element={<PartnersForm />} />
+                <Route path="/admin/partners/:id/edit" element={<PartnersForm />} />
+                <Route path="/admin/analytics" element={<Analytics />} />
+                <Route path="/admin/orcamentos" element={<BudgetTemplatesList />} />
+                <Route path="/admin/orcamentos/new" element={<BudgetTemplateForm />} />
+                <Route path="/admin/orcamentos/:id/edit" element={<BudgetTemplateForm />} />
+                <Route path="/admin/contratos" element={<ContractsList />} />
+              </Route>
+              <Route element={<ProtectedGroup requiredRole="admin" />}>
+                <Route path="/admin/tracking" element={<Tracking />} />
+                <Route path="/admin/config" element={<Config />} />
+              </Route>
+
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </BrowserRouter>
       </AuthProvider>
     </TooltipProvider>

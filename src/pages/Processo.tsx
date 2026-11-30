@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { cn } from "@/lib/utils";
 import { 
   MessageSquare, 
@@ -75,6 +76,13 @@ const steps = [
 ];
 
 export default function Processo() {
+  usePageMeta({
+    title: "Nosso Processo | Blackboy Films",
+    description:
+      "Como funciona o trabalho da Blackboy Films: briefing, pré-produção, captação cinematográfica, pós-produção e entrega do seu vídeo.",
+    path: "/processo",
+  });
+
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
 
   return (
@@ -87,6 +95,7 @@ export default function Processo() {
         
         <div className="container mx-auto px-4 lg:px-8 relative z-10">
           <SectionTitle
+            as="h1"
             subtitle="Metodologia"
             title="NOSSO PROCESSO"
           />

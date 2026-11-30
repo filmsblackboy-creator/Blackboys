@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/layout/Layout";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { VideoModal } from "@/components/ui/VideoModal";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useActiveNiches } from "@/hooks/useNiches";
@@ -123,6 +124,13 @@ function WorksThumbnail({ project }: { project: PortfolioItem }) {
 }
 
 export default function Works() {
+  usePageMeta({
+    title: "Portfólio | Blackboy Films",
+    description:
+      "Portfólio da Blackboy Films: casamentos, eventos, clínicas, marcas e conteúdo social. Assista aos trabalhos de produção audiovisual.",
+    path: "/works",
+  });
+
   const [searchParams] = useSearchParams();
   const categoryParam = searchParams.get("category");
   const [activeCategory, setActiveCategory] = useState(categoryParam || "all");
@@ -187,6 +195,7 @@ export default function Works() {
       <section className="pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="container mx-auto px-4 lg:px-8">
           <SectionTitle
+            as="h1"
             subtitle="Portfólio"
             title="NOSSOS TRABALHOS"
           />

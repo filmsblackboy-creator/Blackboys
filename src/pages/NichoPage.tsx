@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { NicheVideoPlayer } from "@/components/ui/NicheVideoPlayer";
 import { VideoModal } from "@/components/ui/VideoModal";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -163,6 +164,16 @@ export default function NichoPage() {
   // Fetch niche data from database
   const { data: nicheData, isLoading: isNicheLoading, error: nicheError } = useNicheBySlug(slug);
 
+  usePageMeta({
+    title: nicheData
+      ? `${nicheData.name} | Produção Audiovisual | Blackboy Films`
+      : "Produção Audiovisual por Nicho | Blackboy Films",
+    description:
+      nicheData?.description ||
+      `Vídeos de produção audiovisual no nicho ${slug ?? ""} pela Blackboy Films.`,
+    path: `/nicho/${slug ?? ""}`,
+  });
+
   // Force visibility after data loads (fallback for SPA navigation)
   useEffect(() => {
     if (nicheData) {
@@ -261,6 +272,7 @@ export default function NichoPage() {
           <img
             src={heroImage}
             alt={nicheData.name}
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
@@ -376,6 +388,8 @@ export default function NichoPage() {
                     <img
                       src={thumbnailUrl}
                       alt={project.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">

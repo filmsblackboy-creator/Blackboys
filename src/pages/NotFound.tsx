@@ -2,8 +2,16 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import { Home } from "lucide-react";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const NotFound = () => {
+  usePageMeta({
+    title: "Página não encontrada | Blackboy Films",
+    description: "O conteúdo que você procura não existe ou foi movido.",
+    path: "/404",
+    noindex: true,
+  });
+
   return (
     <Layout>
       <div className="min-h-[80vh] flex items-center justify-center">

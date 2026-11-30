@@ -49,6 +49,8 @@ export function NicheVideoPlayer({
           <img
             src={thumbnailUrl}
             alt="Video thumbnail"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         ) : (
