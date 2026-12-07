@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AdminLayout } from "@/components/admin/AdminLayout";
+import { GalleryDashboardCards } from "@/components/admin/gallery/GalleryDashboardCards";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -337,6 +338,8 @@ export default function AdminDashboard() {
             ))}
           </div>
         </div>
+
+        <GalleryDashboardCards />
 
         {/* Indicadores */}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

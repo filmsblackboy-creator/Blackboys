@@ -44,6 +44,13 @@ const BudgetTemplatesList = lazy(() => import("./pages/admin/BudgetTemplatesList
 const BudgetTemplateForm = lazy(() => import("./pages/admin/BudgetTemplateForm"));
 const ContractsList = lazy(() => import("./pages/admin/ContractsList"));
 
+const GalleryIndex = lazy(() => import("./pages/GalleryIndex"));
+const ClientGallery = lazy(() => import("./pages/ClientGallery"));
+const GalleriesList = lazy(() => import("./pages/admin/gallery/GalleriesList"));
+const GalleryEditor = lazy(() => import("./pages/admin/gallery/GalleryEditor"));
+const GalleryStorage = lazy(() => import("./pages/admin/gallery/StoragePage"));
+const GallerySettings = lazy(() => import("./pages/admin/gallery/SettingsPage"));
+
 const queryClient = new QueryClient();
 
 function RouteFallback() {
@@ -84,6 +91,10 @@ const App = () => (
               <Route path="/termos" element={<Termos />} />
               <Route path="/privacidade" element={<Privacidade />} />
 
+              {/* Galeria do cliente (link exclusivo, sem login) */}
+              <Route path="/galeria" element={<GalleryIndex />} />
+              <Route path="/galeria/:slug" element={<ClientGallery />} />
+
               {/* Public token routes */}
               <Route path="/orcamento/:token" element={<BudgetPublic />} />
               <Route path="/contrato/:token" element={<ContractPublic />} />
@@ -104,6 +115,16 @@ const App = () => (
                 <Route path="/admin/clients/new" element={<ClientsForm />} />
                 <Route path="/admin/clients/:id" element={<ClientDetail />} />
                 <Route path="/admin/clients/:id/edit" element={<ClientsForm />} />
+                {/* Aliases em português (rotas solicitadas) */}
+                <Route path="/admin/clientes" element={<ClientsList />} />
+                <Route path="/admin/clientes/new" element={<ClientsForm />} />
+                <Route path="/admin/clientes/:id" element={<ClientDetail />} />
+                <Route path="/admin/clientes/:id/edit" element={<ClientsForm />} />
+                {/* Galerias fotográficas */}
+                <Route path="/admin/albuns" element={<GalleriesList />} />
+                <Route path="/admin/albuns/new" element={<GalleryEditor />} />
+                <Route path="/admin/albuns/:id" element={<GalleryEditor />} />
+                <Route path="/admin/armazenamento" element={<GalleryStorage />} />
                 <Route path="/admin/partners" element={<PartnersList />} />
                 <Route path="/admin/partners/new" element={<PartnersForm />} />
                 <Route path="/admin/partners/:id/edit" element={<PartnersForm />} />
@@ -116,6 +137,7 @@ const App = () => (
               <Route element={<ProtectedGroup requiredRole="admin" />}>
                 <Route path="/admin/tracking" element={<Tracking />} />
                 <Route path="/admin/config" element={<Config />} />
+                <Route path="/admin/configuracoes" element={<GallerySettings />} />
               </Route>
 
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

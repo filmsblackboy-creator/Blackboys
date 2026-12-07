@@ -26,3 +26,11 @@ pop3_port = 54336
 # Exige um JWT válido (a chave anon do site já é um JWT).
 # Bloqueia chamadas "cruas" sem cabeçalho Authorization.
 verify_jwt = true
+
+[functions.gallery-media]
+# Administração: exige JWT de admin/editor (validado também no código).
+verify_jwt = true
+
+[functions.gallery-public]
+# Galeria do cliente: acesso anônimo com link + senha validada no servidor.
+verify_jwt = false
