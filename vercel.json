@@ -29,6 +29,15 @@
                     "value": "noindex, nofollow, noarchive"
                 }
             ]
+        },
+        {
+            "source": "/(galeria|admin)(.*)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow, noarchive"
+                }
+            ]
         }
     ],
     "rewrites": [
