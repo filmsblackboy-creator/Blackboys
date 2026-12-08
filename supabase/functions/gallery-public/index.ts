@@ -171,7 +171,10 @@ Deno.serve(async (req) => {
       null;
 
     // Contador de visualizações (best effort, não bloqueia a resposta).
-    admin.rpc("gallery_register_view", { _slug: slug }).catch(() => {});
+    void admin.rpc("gallery_register_view", { _slug: slug }).then(
+      () => {},
+      () => {},
+    );
 
     return json(
       200,
