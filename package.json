@@ -11,7 +11,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "supabase:link": "npx --yes supabase@3.5.0 link --project-ref ibmojkhyyfizianmooez",
+    "db:push": "npx --yes supabase@3.5.0 db push",
+    "functions:deploy": "npx --yes supabase@3.5.0 functions deploy gallery-public --no-verify-jwt && npx --yes supabase@3.5.0 functions deploy gallery-media",
+    "deploy:galeria": "npm run supabase:link && npm run db:push && npm run functions:deploy"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
