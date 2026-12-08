@@ -13,8 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "supabase:link": "npx --yes supabase@3.5.0 link --project-ref ibmojkhyyfizianmooez",
-    "db:push": "npx --yes supabase@3.5.0 db push",
-    "functions:deploy": "npx --yes supabase@3.5.0 functions deploy gallery-public --no-verify-jwt && npx --yes supabase@3.5.0 functions deploy gallery-media",
+    "db:push": "npx --yes supabase@3.5.0 db push --yes",
+    "functions:deploy": "npx --yes supabase@3.5.0 functions deploy gallery-public --no-verify-jwt --yes --remote=ibmojkhyyfizianmooez && npx --yes supabase@3.5.0 functions deploy gallery-media --yes --remote=ibmojkhyyfizianmooez",
     "deploy:galeria": "npm run supabase:link && npm run db:push && npm run functions:deploy"
   },
   "dependencies": {
